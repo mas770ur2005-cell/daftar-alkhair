@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1f3b2d">
+<title>دفتر الخير</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ea;--card:#fffdf8;--ink:#1d2a22;--muted:#6b7468;--line:#e4dfd2;
+  --brand:#1f3b2d;--brand2:#2f5a43;--gold:#c99a3b;
+  --debt:#c4533a;--debt-bg:#fbebe6;--pay:#2e7d4f;--pay-bg:#e6f3ea;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px}
+button,input,select,textarea{font-family:inherit;font-size:16px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 110px}
+header.top{background:var(--brand);color:#fff;padding:16px 16px 18px;border-radius:0 0 24px 24px;max-width:560px;margin:0 auto}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shop{font-weight:800;font-size:20px;line-height:1.2}
+.date{opacity:.75;font-size:13px;margin-top:2px}
+.icon-btn{background:rgba(255,255,255,.12);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:20px;cursor:pointer}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sum div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+.sum small{display:block;opacity:.8;font-size:13px}
+.sum b{font-size:22px;font-weight:800}
+.sum .g{color:#9be0b4}.sum .y{color:#f2cf86}
+h2{font-size:18px;margin:18px 2px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.search{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-top:14px}
+.row{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:#efe6cf;color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.grow{flex:1;min-width:0}
+.name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.amt{font-weight:800;white-space:nowrap}
+.amt.debt{color:var(--debt)}.amt.pay{color:var(--pay)}
+.cust{cursor:pointer}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.full{width:100%}
+.btn.dark{background:var(--brand);color:#fff}
+.btn.debt{background:var(--debt);color:#fff}
+.btn.pay{background:var(--pay);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.soft{background:#ece7da;color:var(--ink)}
+.btn.wa{background:#25a35a;color:#fff}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fab{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:5;box-shadow:0 8px 20px rgba(31,59,45,.3)}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav.bottom button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;cursor:pointer}
+nav.bottom button .i{font-size:21px}
+nav.bottom button.on{color:var(--brand);background:#ece7da}
+.big-bal{text-align:center;padding:20px 10px}
+.big-bal small{color:var(--muted)}
+.big-bal b{display:block;font-size:40px;font-weight:800;margin:4px 0}
+.tx{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.tx:last-child{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px}
+.pill.debt{background:var(--debt-bg);color:var(--debt)}
+.pill.pay{background:var(--pay-bg);color:var(--pay)}
+.pill.in{background:var(--pay-bg);color:var(--pay)}
+.pill.out{background:var(--debt-bg);color:var(--debt)}
+.pill.ok{background:#e6f3ea;color:var(--pay)}
+.x{background:none;border:0;color:#b3aca0;font-size:18px;cursor:pointer;padding:4px 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:20px;font-size:14px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.empty .e{font-size:40px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 2px 6px;font-weight:500}
+input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+textarea{min-height:90px;resize:vertical}
+.ov{position:fixed;inset:0;background:rgba(20,30,24,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px;font-size:19px}
+.sheet .acts{display:flex;gap:10px;margin-top:16px}
+.sheet .acts .btn{flex:1}
+.toast{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 18px;border-radius:12px;z-index:30;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.note{background:#fbf5e4;border:1px solid #efdfb4;color:#6d5521;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.warn{background:var(--debt-bg);border-color:#f0c8bd;color:#8a3a27}
+pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;line-height:1.7;margin:0}
+.back{background:none;border:0;color:var(--brand);font-weight:700;padding:12px 0 0;cursor:pointer;font-size:15px}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)}
+.stat:last-child{border-bottom:0}
+.dedic{text-align:center;color:var(--muted);font-size:13px;margin:24px 0 8px}
+#print{display:none}
+@media print{
+  body *{visibility:hidden}
+  #print,#print *{visibility:visible}
+  #print{display:block;position:absolute;inset:0;padding:20px;font-size:13px}
+  #print table{width:100%;border-collapse:collapse}
+  #print td,#print th{border:1px solid #999;padding:5px;text-align:right}
+}
+</style>
+</head>
+<body>
+<header class="top" id="hdr"></header>
+<main class="wrap" id="app"></main>
+<nav class="bottom" id="nav">
+  <button data-v="customers" onclick="go('customers')"><span class="i">👥</span>الزبائن</button>
+  <button data-v="daily" onclick="go('daily')"><span class="i">📤</span>الكشف اليومي</button>
+  <button data-v="cash" onclick="go('cash')"><span class="i">💰</span>الصندوق</button>
+  <button data-v="reports" onclick="go('reports')"><span class="i">📊</span>تقارير</button>
+</nav>
+<div id="print"></div>
+
+<script>
+/* ===================== التخزين ===================== */
+const KEY = 'daftar_alkhair_v1';
+let storageOk = true;
+const DEF = {
+  settings: { shop:'', owner:'', phone:'', cc:'970', currency:'شيكل', footer:'صدقة جارية عن أرواح الشهداء 🤍' },
+  customers: [], tx: [], cash: [], sent: {}
+};
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function load(){
+  try { const s = localStorage.getItem(KEY); if (s) return Object.assign(clone(DEF), JSON.parse(s)); }
+  catch(e){ storageOk = false; }
+  return null;
+}
+let S = load() || clone(DEF);
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; }
+  catch(e){ storageOk = false; }
+}
+
+/* ===================== أدوات ===================== */
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',', '.')); return isNaN(n) ? 0 : Math.round(n*100)/100; };
+const fmt = n => Number(n||0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const cur = () => S.settings.currency || 'شيكل';
+const pad = n => String(n).padStart(2,'0');
+const dkey = d => { d = new Date(d); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const today = () => dkey(new Date());
+const fdate = iso => { const d = new Date(iso); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`; };
+const ftime = iso => { const d = new Date(iso); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const localInput = d => { d = new Date(d); return `${dkey(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+function toast(t){ const el = document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(), 2200); }
+
+const cust = id => S.customers.find(c => c.id === id);
+const custTx = id => S.tx.filter(t => t.cid === id).sort((a,b) => a.date.localeCompare(b.date));
+function balance(id){ return Math.round(S.tx.reduce((s,t) => t.cid===id ? s + (t.type==='debt' ? t.amount : -t.amount) : s, 0)*100)/100; }
+function balanceBefore(id, iso){ return Math.round(S.tx.reduce((s,t) => (t.cid===id && t.date < iso) ? s + (t.type==='debt' ? t.amount : -t.amount) : s, 0)*100)/100; }
+function totalOut(){ return S.customers.reduce((s,c) => { const b = balance(c.id); return b > 0 ? s + b : s; }, 0); }
+function boxOn(day){
+  let inn=0, out=0, col=0;
+  S.cash.forEach(x => { if (dkey(x.date)===day) x.type==='in' ? inn+=x.amount : out+=x.amount; });
+  S.tx.forEach(t => { if (t.type==='pay' && dkey(t.date)===day) col += t.amount; });
+  return {inn, out, col, net: inn + col - out};
+}
+function waNumber(p){
+  let d = String(p||'').replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');
+  if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('970') || d.startsWith('972')) return d;
+  if (d.startsWith('0')) d = d.slice(1);
+  return (S.settings.cc || '970') + d;
+}
+const waLink = (phone, text) => `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`;
+const balWord = b => b > 0 ? `عليه ${fmt(b)} ${cur()}` : b < 0 ? `له ${fmt(-b)} ${cur()}` : 'الحساب مسكّر ✓';
+
+/* ===================== التنقل ===================== */
+let view = 'customers', curId = null, q = '', ui = { dailyDate: today(), dailyMode:'moved', cashDate: today(), period:'today', sort:'bal' };
+function go(v, id){ view = v; if (id !== undefined) curId = id; render(); window.scrollTo(0,0); }
+
+function renderHeader(){
+  const b = boxOn(today()); const d = new Date();
+  $('hdr').innerHTML = `
+    <div class="top-row">
+      <div><div class="shop">${esc(S.settings.shop || 'دفتر الخير')}</div>
+      <div class="date">${days[d.getDay()]} ${fdate(d)}</div></div>
+      <button class="icon-btn" onclick="go('settings')" aria-label="الإعدادات">⚙️</button>
+    </div>
+    <div class="sum">
+      <div><small>إلك برّا (ديون)</small><b class="y">${fmt(totalOut())}</b></div>
+      <div><small>بالصندوق اليوم</small><b class="g">${fmt(b.net)}</b></div>
+    </div>`;
+}
+function render(){
+  renderHeader();
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === view || (view==='customer' && b.dataset.v==='customers')));
+  const qf = document.activeElement && document.activeElement.id === 'q';
+  const V = {customers:vCustomers, customer:vCustomer, daily:vDaily, cash:vCash, reports:vReports, settings:vSettings}[view] || vCustomers;
+  $('app').innerHTML = (storageOk ? '' : `<div class="note warn" style="margin-top:12px">⚠️ المتصفح هون مش سامح بالحفظ الدائم. البيانات رح تضيع لما تسكّر الصفحة — خذ نسخة احتياطية من الإعدادات.</div>`) + V();
+  if (view === 'customers' && qf) { const s = $('q'); if (s) { s.focus(); s.setSelectionRange(q.length, q.length); } }
+}
+
+/* ===================== النوافذ ===================== */
+function sheet(html){
+  closeSheet();
+  const ov = document.createElement('div'); ov.className='ov'; ov.id='ov';
+  ov.innerHTML = `<div class="sheet">${html}</div>`;
+  ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+  document.body.appendChild(ov);
+  const f = ov.querySelector('[autofocus]'); if (f) setTimeout(()=>f.focus(), 60);
+}
+function closeSheet(){ const o = $('ov'); if (o) o.remove(); }
+function ask(text, yesLabel, onYes){
+  sheet(`<h3>متأكد؟</h3><p>${text}</p><div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn debt" id="yes">${yesLabel}</button></div>`);
+  $('yes').onclick = () => { closeSheet(); onYes(); };
+}
+
+/* ===================== الزبائن ===================== */
+function vCustomers(){
+  const list = S.customers.map(c => ({c, b: balance(c.id), last: (custTx(c.id).slice(-1)[0]||{}).date || c.created}))
+    .filter(x => !q || x.c.name.includes(q) || (x.c.phone||'').includes(q));
+  list.sort(ui.sort === 'bal' ? (a,b) => b.b - a.b : ui.sort === 'name' ? (a,b) => a.c.name.localeCompare(b.c.name,'ar') : (a,b) => String(b.last).localeCompare(String(a.last)));
+  const items = list.map(({c,b}) => `
+    <div class="card cust row" onclick="go('customer','${c.id}')">
+      <div class="av">${esc(c.name.trim()[0] || '؟')}</div>
+      <div class="grow"><div class="name">${esc(c.name)}</div><div class="sub">${esc(c.phone || 'بدون رقم')}</div></div>
+      <div class="amt ${b>0?'debt':b<0?'pay':''}">${b===0 ? '✓' : fmt(Math.abs(b))}${b<0?' له':''}</div>
+    </div>`).join('');
+  return `
+    <input class="search" id="q" placeholder="🔎 دوّر على زبون بالاسم أو الرقم" value="${esc(q)}" oninput="q=this.value;render()">
+    <div class="chips">
+      <span class="chip ${ui.sort==='bal'?'on':''}" onclick="ui.sort='bal';render()">الأكثر دين</span>
+      <span class="chip ${ui.sort==='recent'?'on':''}" onclick="ui.sort='recent';render()">آخر حركة</span>
+      <span class="chip ${ui.sort==='name'?'on':''}" onclick="ui.sort='name';render()">أبجدي</span>
+    </div>
+    ${items || `<div class="empty"><div class="e">📒</div>${S.customers.length ? 'ما في نتيجة' : 'لسا ما ضفت ولا زبون.<br>اضغط «زبون جديد» تحت.'}</div>`}
+    <button class="btn dark fab" onclick="custForm()">＋ زبون جديد</button>`;
+}
+
+function custForm(id){
+  const c = id ? cust(id) : {name:'', phone:'', note:''};
+  sheet(`<h3>${id ? 'تعديل الزبون' : 'زبون جديد'}</h3>
+    <label>الاسم</label><input id="f_name" value="${esc(c.name)}" placeholder="مثلاً: أبو محمود" autofocus>
+    <label>رقم الواتساب</label><input id="f_phone" value="${esc(c.phone)}" inputmode="tel" placeholder="059xxxxxxx">
+    ${id ? '' : `<label>دين سابق (إذا في)</label><input id="f_open" inputmode="decimal" placeholder="0.00">`}
+    <label>ملاحظة</label><input id="f_note" value="${esc(c.note)}" placeholder="اختياري">
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn dark" onclick="saveCust('${id||''}')">حفظ</button></div>`);
+}
+function saveCust(id){
+  const name = $('f_name').value.trim();
+  if (!name) { toast('اكتب اسم الزبون'); return; }
+  const data = { name, phone: $('f_phone').value.trim(), note: $('f_note').value.trim() };
+  if (id) Object.assign(cust(id), data);
+  else {
+    const c = Object.assign({ id: uid(), created: new Date().toISOString() }, data);
+    S.customers.push(c);
+    const o = num($('f_open').value);
+    if (o > 0) S.tx.push({ id: uid(), cid: c.id, type:'debt', amount:o, note:'دين سابق', date: new Date().toISOString() });
+    curId = c.id; view = 'customer';
+  }
+  save(); closeSheet(); render(); toast('انحفظ ✓');
+}
+function delCust(id){
+  ask(`رح ينمسح <b>${esc(cust(id).name)}</b> وكل حركاته.`, 'امسح', () => {
+    S.customers = S.customers.filter(c => c.id !== id); S.tx = S.tx.filter(t => t.cid !== id);
+    save(); go('customers'); toast('انمسح');
+  });
+}
+
+function vCustomer(){
+  const c = cust(curId); if (!c) return vCustomers();
+  const b = balance(c.id); let run = 0;
+  const rows = custTx(c.id).map(t => { run += t.type==='debt' ? t.amount : -t.amount; return {t, run}; }).reverse();
+  return `
+    <button class="back" onclick="go('customers')">→ الزبائن</button>
+    <div class="card" style="margin-top:10px">
+      <div class="row"><div class="av">${esc(c.name.trim()[0]||'؟')}</div>
+        <div class="grow"><div class="name">${esc(c.name)}</div><div class="sub">${esc(c.phone||'بدون رقم')}${c.note ? ' · '+esc(c.note) : ''}</div></div>
+        <button class="btn soft sm" onclick="custForm('${c.id}')">تعديل</button></div>
+      <div class="big-bal"><small>${b>0?'عليه':b<0?'إله عندك':'الرصيد'}</small><b class="${b>0?'amt debt':b<0?'amt pay':''}">${fmt(Math.abs(b))}</b><small>${cur()}</small></div>
+      <div class="grid2"><button class="btn debt" onclick="txForm('debt')">＋ دين</button><button class="btn pay" onclick="txForm('pay')">دفعة</button></div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="btn ghost" onclick="stmtSheet('${c.id}')">📄 كشف حساب</button>
+        <button class="btn wa" onclick="quickSend('${c.id}')">واتساب</button>
+      </div>
+    </div>
+    <h2>الحركات</h2>
+    <div class="card">${rows.length ? rows.map(({t,run}) => `
+      <div class="tx"><div class="grow">
+        <span class="pill ${t.type}">${t.type==='debt'?'دين':'دفعة'}</span> ${esc(t.note||'')}
+        <div class="sub">${fdate(t.date)} · ${ftime(t.date)} · الرصيد بعدها ${fmt(run)}</div></div>
+        <div class="amt ${t.type}">${t.type==='debt'?'+':'−'}${fmt(t.amount)}</div>
+        <button class="x" onclick="delTx('${t.id}')" aria-label="حذف">✕</button></div>`).join('') : '<div class="empty">ما في حركات لسا</div>'}
+    </div>
+    <button class="btn ghost full" style="margin-top:6px;color:var(--debt)" onclick="delCust('${c.id}')">حذف الزبون</button>`;
+}
+
+const QUICK = ['خبز','حليب','سجائر','قهوة','شاي','سكر','خضار','معلبات','منظفات','رصيد جوال'];
+function txForm(type){
+  const c = cust(curId), b = balance(c.id);
+  sheet(`<h3>${type==='debt' ? '＋ دين على' : 'دفعة من'} ${esc(c.name)}</h3>
+    <label>المبلغ (${cur()})</label><input id="f_amt" inputmode="decimal" placeholder="0.00" autofocus style="font-size:22px;font-weight:800">
+    ${type==='pay' && b>0 ? `<div class="chips"><span class="chip" onclick="$('f_amt').value='${b}'">سدّد الكل (${fmt(b)})</span><span class="chip" onclick="$('f_amt').value='${Math.round(b/2*100)/100}'">النص</span></div>` : ''}
+    <label>${type==='debt' ? 'شو أخذ؟' : 'ملاحظة'}</label><input id="f_note" placeholder="${type==='debt'?'مثلاً: خبز وحليب':'دفعة نقدي'}">
+    ${type==='debt' ? `<div class="chips">${QUICK.map(x=>`<span class="chip" onclick="addNote('${x}')">${x}</span>`).join('')}</div>` : ''}
+    <label>الوقت</label><input id="f_date" type="datetime-local" value="${localInput(new Date())}">
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn ${type}" onclick="saveTx('${type}')">حفظ</button></div>`);
+}
+function addNote(x){ const n = $('f_note'); n.value = n.value ? n.value + ' و' + x : x; }
+function saveTx(type){
+  const amount = num($('f_amt').value);
+  if (amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
+  const dv = $('f_date').value; const date = dv ? new Date(dv).toISOString() : new Date().toISOString();
+  S.tx.push({ id: uid(), cid: curId, type, amount, note: $('f_note').value.trim() || (type==='pay' ? 'دفعة نقدي' : ''), date });
+  save(); closeSheet(); render(); toast(type==='debt' ? 'انسجّل الدين ✓' : 'انسجّلت الدفعة ✓');
+}
+function delTx(id){ ask('رح تنمسح هاي الحركة.', 'امسح', () => { S.tx = S.tx.filter(t => t.id !== id); save(); render(); }); }
+
+/* ===================== كشف الحساب ===================== */
+function stmtText(cid, from, to){
+  const c = cust(cid); const fromIso = from ? new Date(from+'T00:00').toISOString() : '';
+  const toIso = to ? new Date(to+'T23:59:59').toISOString() : '9999';
+  const open = from ? balanceBefore(cid, fromIso) : 0;
+  const list = custTx(cid).filter(t => (!from || t.date >= fromIso) && t.date <= toIso);
+  let run = open, lines = [];
+  list.forEach(t => { run += t.type==='debt' ? t.amount : -t.amount;
+    lines.push(`• ${fdate(t.date)} ${t.type==='debt'?'دين':'دفعة'}${t.note?' - '+t.note:''}: ${t.type==='debt'?'+':'-'}${fmt(t.amount)}`); });
+  return [`مرحبا ${c.name} 👋`, `📄 كشف حساب من ${S.settings.shop || 'المحل'}`,
+    from || to ? `من ${from?fdate(from+'T00:00'):'البداية'} إلى ${to?fdate(to+'T00:00'):'اليوم'}` : 'كامل الحساب', '',
+    from ? `رصيد سابق: ${fmt(open)}` : null, ...lines, lines.length ? '' : 'ما في حركات بهاي الفترة', '',
+    `الرصيد: ${balWord(balance(cid))}`, '', S.settings.footer].filter(x => x !== null).join('\n');
+}
+function dailyText(cid, day){
+  const c = cust(cid); const list = custTx(cid).filter(t => dkey(t.date) === day);
+  const lines = list.map(t => `• ${t.type==='debt'?'دين':'دفعة'}${t.note?' - '+t.note:''}: ${t.type==='debt'?'+':'-'}${fmt(t.amount)}`);
+  return [`مرحبا ${c.name} 👋`, `🧾 كشفك اليومي من ${S.settings.shop || 'المحل'}`, `${days[new Date(day+'T12:00').getDay()]} ${fdate(day+'T12:00')}`, '',
+    lines.length ? 'حركات اليوم:' : 'ما في حركات جديدة اليوم.', ...lines, '',
+    `الرصيد الكلي: ${balWord(balance(cid))}`, '', S.settings.footer].join('\n');
+}
+function stmtSheet(cid){
+  const c = cust(cid);
+  sheet(`<h3>📄 كشف حساب ${esc(c.name)}</h3>
+    <div class="grid2"><div><label>من</label><input type="date" id="s_from" onchange="stmtUpd('${cid}')"></div>
+    <div><label>إلى</label><input type="date" id="s_to" onchange="stmtUpd('${cid}')"></div></div>
+    <div class="chips" style="margin-top:10px">
+      <span class="chip" onclick="stmtRange('${cid}',0)">اليوم</span><span class="chip" onclick="stmtRange('${cid}',7)">آخر أسبوع</span>
+      <span class="chip" onclick="stmtRange('${cid}',30)">آخر شهر</span><span class="chip" onclick="stmtRange('${cid}',-1)">الكل</span></div>
+    <pre class="msg" id="s_msg"></pre>
+    <div class="acts"><a class="btn wa" id="s_wa" target="_blank" rel="noopener" ${c.phone?'':'style="opacity:.5"'}>إرسال واتساب</a>
+    <button class="btn soft" onclick="copyText($('s_msg').textContent)">نسخ</button>
+    <button class="btn soft" onclick="printStmt('${cid}')">طباعة</button></div>
+    ${c.phone ? '' : '<div class="note" style="margin-top:10px">ما في رقم لهالزبون — ضيفه من «تعديل» عشان تبعتله.</div>'}`);
+  stmtUpd(cid);
+}
+function stmtRange(cid, n){
+  $('s_to').value = n < 0 ? '' : today();
+  $('s_from').value = n < 0 ? '' : dkey(Date.now() - n*864e5);
+  stmtUpd(cid);
+}
+function stmtUpd(cid){
+  const t = stmtText(cid, $('s_from').value, $('s_to').value);
+  $('s_msg').textContent = t;
+  const c = cust(cid); if (c.phone) $('s_wa').href = waLink(c.phone, t);
+}
+function quickSend(cid){
+  const c = cust(cid);
+  if (!c.phone) { toast('ضيف رقم واتساب للزبون أول'); custForm(cid); return; }
+  const t = dailyText(cid, today());
+  sheet(`<h3>رسالة ${esc(c.name)}</h3><pre class="msg">${esc(t)}</pre>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button>
+    <a class="btn wa" href="${waLink(c.phone, t)}" target="_blank" rel="noopener" onclick="markSent('${cid}','${today()}');closeSheet()">افتح الواتساب</a></div>`);
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast('انتسخ ✓'); }
+  catch(e){ toast('ما زبط النسخ — حدّد النص وانسخه يدوي'); }
+}
+function printStmt(cid){
+  const c = cust(cid); let run = 0;
+  const rows = custTx(cid).map(t => { run += t.type==='debt'?t.amount:-t.amount;
+    return `<tr><td>${fdate(t.date)}</td><td>${t.type==='debt'?'دين':'دفعة'}</td><td>${esc(t.note||'')}</td><td>${t.type==='debt'?fmt(t.amount):''}</td><td>${t.type==='pay'?fmt(t.amount):''}</td><td>${fmt(run)}</td></tr>`; }).join('');
+  $('print').innerHTML = `<h2>${esc(S.settings.shop||'')}</h2><h3>كشف حساب: ${esc(c.name)} — ${fdate(new Date())}</h3>
+    <table><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>دين</th><th>دفعة</th><th>الرصيد</th></tr>${rows}</table>
+    <h3>الرصيد النهائي: ${balWord(balance(cid))}</h3><p>${esc(S.settings.footer)}</p>`;
+  try { window.print(); } catch(e){ toast('الطباعة مش متاحة هون'); }
+}
+
+/* ===================== الكشف اليومي ===================== */
+function markSent(cid, day){ (S.sent[day] = S.sent[day] || {})[cid] = true; save(); setTimeout(render, 300); }
+function vDaily(){
+  const day = ui.dailyDate;
+  const moved = new Set(S.tx.filter(t => dkey(t.date) === day).map(t => t.cid));
+  let list = S.customers.filter(c => ui.dailyMode === 'moved' ? moved.has(c.id) : balance(c.id) > 0);
+  const sent = S.sent[day] || {};
+  const noPhone = list.filter(c => !c.phone).length;
+  const done = list.filter(c => sent[c.id]).length;
+  return `
+    <h2>📤 الكشف اليومي على الواتساب</h2>
+    <div class="card">
+      <label style="margin-top:0">اليوم</label><input type="date" value="${day}" onchange="ui.dailyDate=this.value||today();render()">
+      <div class="chips" style="margin-top:10px">
+        <span class="chip ${ui.dailyMode==='moved'?'on':''}" onclick="ui.dailyMode='moved';render()">اللي إلهم حركة اليوم</span>
+        <span class="chip ${ui.dailyMode==='all'?'on':''}" onclick="ui.dailyMode='all';render()">كل اللي عليهم دين</span>
+      </div>
+      <div class="sub">انبعت ${done} من ${list.length}${noPhone ? ` · ${noPhone} بدون رقم` : ''}</div>
+    </div>
+    ${list.length ? list.map(c => {
+      const t = dailyText(c.id, day), b = balance(c.id);
+      return `<div class="card row"><div class="av">${esc(c.name.trim()[0]||'؟')}</div>
+        <div class="grow"><div class="name">${esc(c.name)} ${sent[c.id] ? '<span class="pill ok">انبعت ✓</span>' : ''}</div>
+        <div class="sub">${balWord(b)}</div></div>
+        ${c.phone ? `<a class="btn wa sm" href="${waLink(c.phone, t)}" target="_blank" rel="noopener" onclick="markSent('${c.id}','${day}')">${sent[c.id]?'مرة كمان':'إرسال'}</a>`
+                  : `<button class="btn soft sm" onclick="curId='${c.id}';custForm('${c.id}')">ضيف رقم</button>`}</div>`;
+    }).join('') : '<div class="empty"><div class="e">☕</div>ما في زبائن بهاد الاختيار</div>'}
+    <div class="note" style="margin-top:8px">💡 كل ضغطة «إرسال» بتفتح الواتساب والرسالة جاهزة، بس اضغط إرسال هناك وارجع للي بعده. البرنامج بيعلّم مين انبعتله.</div>`;
+}
+
+/* ===================== الصندوق ===================== */
+const CATS = { in: ['مبيعات نقدي','إيداع','أخرى'], out: ['بضاعة / مورّد','مصاريف المحل','كهرباء / مولّد','أجرة','سحب شخصي','أخرى'] };
+function vCash(){
+  const day = ui.cashDate, b = boxOn(day);
+  const items = [
+    ...S.cash.filter(x => dkey(x.date) === day).map(x => ({...x, k:'cash'})),
+    ...S.tx.filter(t => t.type==='pay' && dkey(t.date) === day).map(t => ({...t, k:'pay'}))
+  ].sort((a,b) => b.date.localeCompare(a.date));
+  return `
+    <h2>💰 الصندوق (الوارد والصادر)</h2>
+    <div class="card"><input type="date" value="${day}" onchange="ui.cashDate=this.value||today();render()">
+      <div style="margin-top:10px">
+        <div class="stat"><span>وارد نقدي</span><b class="amt pay">${fmt(b.inn)}</b></div>
+        <div class="stat"><span>تحصيل ديون</span><b class="amt pay">${fmt(b.col)}</b></div>
+        <div class="stat"><span>صادر</span><b class="amt debt">${fmt(b.out)}</b></div>
+        <div class="stat"><span><b>صافي الصندوق</b></span><b>${fmt(b.net)} ${cur()}</b></div>
+      </div></div>
+    <div class="grid2"><button class="btn pay" onclick="cashForm('in')">＋ وارد</button><button class="btn debt" onclick="cashForm('out')">− صادر</button></div>
+    <h2>حركات اليوم</h2>
+    <div class="card">${items.length ? items.map(x => x.k==='pay' ? `
+      <div class="tx"><div class="grow"><span class="pill in">تحصيل</span> ${esc((cust(x.cid)||{}).name||'')}<div class="sub">${ftime(x.date)}${x.note?' · '+esc(x.note):''}</div></div><div class="amt pay">+${fmt(x.amount)}</div></div>` : `
+      <div class="tx"><div class="grow"><span class="pill ${x.type}">${x.type==='in'?'وارد':'صادر'}</span> ${esc(x.cat)}<div class="sub">${ftime(x.date)}${x.note?' · '+esc(x.note):''}</div></div>
+      <div class="amt ${x.type==='in'?'pay':'debt'}">${x.type==='in'?'+':'−'}${fmt(x.amount)}</div><button class="x" onclick="delCash('${x.id}')">✕</button></div>`).join('')
+      : '<div class="empty">ما في حركات بهاد اليوم</div>'}</div>`;
+}
+function cashForm(type){
+  sheet(`<h3>${type==='in' ? '＋ وارد للمحل' : '− صادر من المحل'}</h3>
+    <label>المبلغ (${cur()})</label><input id="f_amt" inputmode="decimal" placeholder="0.00" autofocus style="font-size:22px;font-weight:800">
+    <label>النوع</label><select id="f_cat">${CATS[type].map(c => `<option>${c}</option>`).join('')}</select>
+    <label>ملاحظة</label><input id="f_note" placeholder="اختياري">
+    <label>الوقت</label><input id="f_date" type="datetime-local" value="${localInput(ui.cashDate===today() ? new Date() : ui.cashDate+'T12:00')}">
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn ${type==='in'?'pay':'debt'}" onclick="saveCash('${type}')">حفظ</button></div>`);
+}
+function saveCash(type){
+  const amount = num($('f_amt').value); if (amount <= 0) { toast('اكتب مبلغ صحيح'); return; }
+  const dv = $('f_date').value;
+  S.cash.push({ id: uid(), type, amount, cat: $('f_cat').value, note: $('f_note').value.trim(), date: dv ? new Date(dv).toISOString() : new Date().toISOString() });
+  save(); closeSheet(); render(); toast('انحفظ ✓');
+}
+function delCash(id){ ask('رح تنمسح هاي الحركة من الصندوق.', 'امسح', () => { S.cash = S.cash.filter(x => x.id !== id); save(); render(); }); }
+
+/* ===================== التقارير ===================== */
+function vReports(){
+  const P = { today:[0,'اليوم'], week:[7,'آخر 7 أيام'], month:[30,'آخر 30 يوم'], all:[-1,'الكل'] };
+  const n = P[ui.period][0];
+  const from = n < 0 ? '' : dkey(Date.now() - n*864e5);
+  const inP = iso => !from || dkey(iso) >= from;
+  const debts = S.tx.filter(t => t.type==='debt' && inP(t.date)).reduce((s,t)=>s+t.amount,0);
+  const pays = S.tx.filter(t => t.type==='pay' && inP(t.date)).reduce((s,t)=>s+t.amount,0);
+  const cin = S.cash.filter(x => x.type==='in' && inP(x.date)).reduce((s,x)=>s+x.amount,0);
+  const cout = S.cash.filter(x => x.type==='out' && inP(x.date)).reduce((s,x)=>s+x.amount,0);
+  const top = S.customers.map(c => ({c, b: balance(c.id)})).filter(x => x.b > 0).sort((a,b) => b.b - a.b).slice(0,10);
+  const old = dkey(Date.now() - 30*864e5);
+  const late = S.customers.filter(c => balance(c.id) > 0).filter(c => {
+    const t = custTx(c.id); const lp = t.filter(x => x.type==='pay').slice(-1)[0];
+    return lp ? dkey(lp.date) < old : (t[0] && dkey(t[0].date) < old);
+  });
+  return `
+    <h2>📊 التقارير</h2>
+    <div class="chips">${Object.entries(P).map(([k,v]) => `<span class="chip ${ui.period===k?'on':''}" onclick="ui.period='${k}';render()">${v[1]}</span>`).join('')}</div>
+    <div class="card">
+      <div class="stat"><span>ديون جديدة انكتبت</span><b class="amt debt">${fmt(debts)}</b></div>
+      <div class="stat"><span>ديون انسدّت</span><b class="amt pay">${fmt(pays)}</b></div>
+      <div class="stat"><span>وارد نقدي</span><b class="amt pay">${fmt(cin)}</b></div>
+      <div class="stat"><span>صادر</span><b class="amt debt">${fmt(cout)}</b></div>
+      <div class="stat"><span><b>صافي الكاش</b></span><b>${fmt(cin + pays - cout)} ${cur()}</b></div>
+    </div>
+    <div class="card"><div class="stat"><span>مجموع الديون برّا الآن</span><b class="amt debt">${fmt(totalOut())}</b></div>
+      <div class="stat"><span>عدد الزبائن</span><b>${S.customers.length}</b></div>
+      <div class="stat"><span>عليهم دين</span><b>${S.customers.filter(c=>balance(c.id)>0).length}</b></div></div>
+    <h2>🔝 أكثر الزبائن دين</h2>
+    <div class="card">${top.length ? top.map((x,i) => `<div class="stat cust" onclick="go('customer','${x.c.id}')"><span>${i+1}. ${esc(x.c.name)}</span><b class="amt debt">${fmt(x.b)}</b></div>`).join('') : '<div class="empty">ما في ديون 👌</div>'}</div>
+    <h2>⏰ ما دفعوا من أكثر من شهر</h2>
+    <div class="card">${late.length ? late.map(c => `<div class="stat cust" onclick="go('customer','${c.id}')"><span>${esc(c.name)}</span><b class="amt debt">${fmt(balance(c.id))}</b></div>`).join('') : '<div class="empty">الكل ملتزم 👌</div>'}</div>`;
+}
+
+/* ===================== الإعدادات ===================== */
+function vSettings(){
+  const s = S.settings;
+  return `
+    <button class="back" onclick="go('customers')">→ رجوع</button>
+    <h2>⚙️ الإعدادات</h2>
+    <div class="card">
+      <label style="margin-top:0">اسم المحل</label><input id="s_shop" value="${esc(s.shop)}" placeholder="مثلاً: بقالة الأمل">
+      <label>اسم صاحب المحل</label><input id="s_owner" value="${esc(s.owner)}">
+      <label>رقم المحل</label><input id="s_phone" value="${esc(s.phone)}" inputmode="tel">
+      <div class="grid2"><div><label>مقدمة الأرقام</label><select id="s_cc"><option value="970" ${s.cc==='970'?'selected':''}>+970</option><option value="972" ${s.cc==='972'?'selected':''}>+972</option></select></div>
+      <div><label>العملة</label><input id="s_cur" value="${esc(s.currency)}"></div></div>
+      <label>سطر آخر الرسالة</label><input id="s_footer" value="${esc(s.footer)}">
+      <button class="btn dark full" style="margin-top:14px" onclick="saveSettings()">حفظ الإعدادات</button>
+    </div>
+    <h2>💾 النسخة الاحتياطية</h2>
+    <div class="card">
+      <div class="note">البيانات محفوظة على هاد الجوال بس. خذ نسخة كل فترة وابعتها لحالك على الواتساب، عشان إذا ضاع الجوال ما يضيع الدفتر.</div>
+      <div class="grid2" style="margin-top:10px"><button class="btn soft" onclick="dlBackup()">تنزيل ملف</button><button class="btn soft" onclick="copyText(JSON.stringify(S))">نسخ كنص</button></div>
+      <button class="btn ghost full" style="margin-top:10px" onclick="restoreSheet()">استرجاع نسخة</button>
+    </div>
+    <h2>منطقة خطرة</h2>
+    <div class="card"><button class="btn ghost full" style="color:var(--debt)" onclick="wipe()">مسح كل البيانات</button></div>
+    <div class="dedic">دفتر الخير · مجاني للجميع<br>${esc(s.footer)}</div>`;
+}
+function saveSettings(){
+  Object.assign(S.settings, { shop: $('s_shop').value.trim(), owner: $('s_owner').value.trim(), phone: $('s_phone').value.trim(),
+    cc: $('s_cc').value, currency: $('s_cur').value.trim() || 'شيكل', footer: $('s_footer').value.trim() });
+  save(); render(); toast('انحفظ ✓');
+}
+function dlBackup(){
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type:'application/json'}));
+    a.download = `daftar-alkhair-${today()}.json`; document.body.appendChild(a); a.click(); a.remove();
+    toast('انحفظ الملف ✓');
+  } catch(e){ toast('التنزيل مش متاح هون — استعمل «نسخ كنص»'); }
+}
+function restoreSheet(){
+  sheet(`<h3>استرجاع نسخة</h3><div class="note warn">الاسترجاع بيمسح البيانات الحالية وبيحط مكانها النسخة.</div>
+    <label>اختار ملف النسخة</label><input type="file" accept=".json,application/json" onchange="readFile(this)">
+    <label>أو الصق النص هون</label><textarea id="r_txt"></textarea>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn dark" onclick="doRestore($('r_txt').value)">استرجاع</button></div>`);
+}
+function readFile(inp){ const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('r_txt').value = r.result; }; r.readAsText(f); }
+function doRestore(txt){
+  try { const d = JSON.parse(txt); if (!Array.isArray(d.customers) || !Array.isArray(d.tx)) throw 0;
+    S = Object.assign(clone(DEF), d); save(); closeSheet(); go('customers'); toast('رجعت البيانات ✓');
+  } catch(e){ toast('النسخة مش صحيحة'); }
+}
+function wipe(){
+  sheet(`<h3>مسح كل البيانات</h3><p>اكتب كلمة <b>امسح</b> للتأكيد. ما في رجعة.</p><input id="w_txt" autofocus>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn debt" onclick="if($('w_txt').value.trim()==='امسح'){S=clone(DEF);save();closeSheet();go('customers');setup()}else toast('اكتب امسح')">مسح</button></div>`);
+}
+
+/* ===================== أول تشغيل ===================== */
+function setup(){
+  sheet(`<div style="text-align:center;font-size:44px">📒</div><h3 style="text-align:center">أهلاً فيك بدفتر الخير</h3>
+    <p class="sub" style="text-align:center">دفتر ديون مجاني للبقالات والبسطات وأكشاك القهوة</p>
+    <label>اسم المحل</label><input id="u_shop" placeholder="مثلاً: بقالة الأمل" autofocus>
+    <label>اسم صاحب المحل</label><input id="u_owner">
+    <button class="btn dark full" style="margin-top:16px" onclick="S.settings.shop=$('u_shop').value.trim();S.settings.owner=$('u_owner').value.trim();save();closeSheet();render()">يلا نبدأ</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="demo()">جرّب ببيانات تجريبية</button>`);
+}
+function demo(){
+  S = clone(DEF); S.settings.shop = 'بقالة الأمل (تجريبي)';
+  const names = [['أبو محمود','0599123456'],['أم خالد','0598765432'],['أبو أحمد','0592223334'],['سامي','0597001122']];
+  const now = Date.now();
+  names.forEach(([n,p], i) => {
+    const c = { id: uid(), name:n, phone:p, note:'', created: new Date(now - 40*864e5).toISOString() }; S.customers.push(c);
+    S.tx.push({ id:uid(), cid:c.id, type:'debt', amount: 50 + i*35, note:'دين سابق', date: new Date(now - (35-i*5)*864e5).toISOString() });
+    S.tx.push({ id:uid(), cid:c.id, type:'debt', amount: 12 + i*3, note:'خبز وحليب', date: new Date(now - 2*36e5).toISOString() });
+    if (i % 2 === 0) S.tx.push({ id:uid(), cid:c.id, type:'pay', amount: 30, note:'دفعة نقدي', date: new Date(now - 36e5).toISOString() });
+  });
+  S.cash.push({ id:uid(), type:'in', amount:640, cat:'مبيعات نقدي', note:'', date:new Date(now - 3*36e5).toISOString() });
+  S.cash.push({ id:uid(), type:'out', amount:200, cat:'بضاعة / مورّد', note:'مورد الألبان', date:new Date(now - 5*36e5).toISOString() });
+  save(); closeSheet(); go('customers'); toast('انضافت بيانات تجريبية');
+}
+
+render();
+if (!S.settings.shop && !S.customers.length) setup();
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e){}
+</script>
+</body>
+</html>
