@@ -7,8 +7,20 @@
 <title>دفتر الخير</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دفتر الخير">
 <style>
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(fonts/tajawal-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(fonts/tajawal-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(fonts/tajawal-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(fonts/tajawal-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 :root{
   --bg:#f5f2ea;--card:#fffdf8;--ink:#1d2a22;--muted:#6b7468;--line:#e4dfd2;
   --brand:#1f3b2d;--brand2:#2f5a43;--gold:#c99a3b;
@@ -24,11 +36,13 @@ header.top{background:var(--brand);color:#fff;padding:16px 16px 18px;border-radi
 .shop{font-weight:800;font-size:20px;line-height:1.2}
 .date{opacity:.75;font-size:13px;margin-top:2px}
 .icon-btn{background:rgba(255,255,255,.12);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:20px;cursor:pointer}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.sum div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
-.sum small{display:block;opacity:.8;font-size:13px}
-.sum b{font-size:22px;font-weight:800}
-.sum .g{color:#9be0b4}.sum .y{color:#f2cf86}
+.hero{margin-top:16px;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero small{display:block;opacity:.8;font-size:14px;font-weight:500}
+.hero .big{font-size:34px;font-weight:800;color:#f2cf86;line-height:1.15;margin-top:2px}
+.hero .big span{font-size:15px;font-weight:700;opacity:.8;margin-right:4px}
+.hero .box{text-align:left;font-size:13px;opacity:.85;white-space:nowrap}
+.hero .box b{display:block;font-size:17px;font-weight:800;color:#9be0b4;opacity:1}
+.icon-btn svg{width:22px;height:22px;display:block;margin:auto}
 h2{font-size:18px;margin:18px 2px 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .search{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);margin-top:14px}
@@ -52,9 +66,11 @@ h2{font-size:18px;margin:18px 2px 10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fab{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:5;box-shadow:0 8px 20px rgba(31,59,45,.3)}
 nav.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
-nav.bottom button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;cursor:pointer}
-nav.bottom button .i{font-size:21px}
-nav.bottom button.on{color:var(--brand);background:#ece7da}
+nav.bottom button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:4px 8px;cursor:pointer;min-width:64px}
+nav.bottom button .i{width:52px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .15s}
+nav.bottom button .i svg{width:22px;height:22px}
+nav.bottom button.on{color:var(--brand)}
+nav.bottom button.on .i{background:#e6dcc3}
 .big-bal{text-align:center;padding:20px 10px}
 .big-bal small{color:var(--muted)}
 .big-bal b{display:block;font-size:40px;font-weight:800;margin:4px 0}
@@ -67,8 +83,14 @@ nav.bottom button.on{color:var(--brand);background:#ece7da}
 .pill.out{background:var(--debt-bg);color:var(--debt)}
 .pill.ok{background:#e6f3ea;color:var(--pay)}
 .x{background:none;border:0;color:#b3aca0;font-size:18px;cursor:pointer;padding:4px 6px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chip{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:20px;font-size:14px;cursor:pointer;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card);min-height:44px;padding:0 18px;border-radius:22px;font-size:16px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;user-select:none}
+.chip:active{background:#ece7da;transform:scale(.97)}
+.when{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 10px}
+.when .wt{font-weight:700;font-size:16px}
+.when .wt small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.when + input{margin-top:8px}
+.hidden{display:none}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
 .empty .e{font-size:40px}
@@ -90,6 +112,49 @@ pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 .stat:last-child{border-bottom:0}
 .dedic{text-align:center;color:var(--muted);font-size:13px;margin:24px 0 8px}
 #print{display:none}
+.ic{display:inline-block;vertical-align:-0.2em;flex:none}
+h2{display:flex;align-items:center;gap:8px}
+h2 .ic{color:var(--brand2)}
+.empty .e{color:#c9bfa6;display:flex;justify-content:center;margin-bottom:6px}
+.note{display:flex;gap:8px;align-items:flex-start}.note .ic{margin-top:2px}
+.search{padding-right:44px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7468' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+/* حركات ناعمة */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:translateX(-50%) scale(.9);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.ov{animation:fadeIn .18s ease-out}
+.sheet{animation:slideUp .24s cubic-bezier(.2,.8,.2,1)}
+#app.anim{animation:viewIn .22s ease-out}
+.toast{animation:pop .18s ease-out}
+.card.cust{transition:transform .12s}.card.cust:active{transform:scale(.985)}
+.btn:active{filter:brightness(.95);transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* شريط الحالة: بدون نت + رسائل مؤجلة + تذكير النسخة */
+.net{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:20px;margin-top:6px}
+.net i{width:7px;height:7px;border-radius:50%;background:#f2cf86;display:block}
+.banner{display:flex;align-items:center;gap:10px;background:#fbf5e4;border:1px solid #efdfb4;border-radius:14px;padding:11px 12px;margin-top:12px;font-size:14px;font-weight:500;color:#5c4718}
+.banner .grow{line-height:1.5}
+.banner.ok{background:var(--pay-bg);border-color:#bfe0cb;color:#1f5a37}
+/* القفل */
+#lock{position:fixed;inset:0;z-index:50;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;animation:fadeIn .2s}
+#lock .li{width:76px;height:76px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#lock h3{margin:16px 0 4px;font-size:21px}
+#lock p{margin:0;opacity:.75;font-size:14px;min-height:20px}
+.dots{display:flex;gap:16px;margin:22px 0 26px;direction:ltr}
+.dots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:block}
+.dots i.on{background:#f2cf86;border-color:#f2cf86}
+.dots.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;direction:ltr}
+.pad button{height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:28px;font-weight:700;cursor:pointer}
+.pad button:active{background:rgba(255,255,255,.25)}
+.pad button.t{background:none;font-size:14px}
+.pinrow{display:flex;gap:10px;direction:ltr;justify-content:center;margin-top:8px}
+.pinrow input{width:58px;height:62px;text-align:center;font-size:26px;font-weight:800;padding:0}
+.linkbtn{background:none;border:0;color:inherit;opacity:.8;margin-top:22px;font-size:14px;text-decoration:underline;cursor:pointer}
+.okline{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--pay);font-weight:700;margin-top:8px}
+.okline.no{color:#8a3a27}
 @media print{
   body *{visibility:hidden}
   #print,#print *{visibility:visible}
@@ -103,10 +168,10 @@ pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 <header class="top" id="hdr"></header>
 <main class="wrap" id="app"></main>
 <nav class="bottom" id="nav">
-  <button data-v="customers" onclick="go('customers')"><span class="i">👥</span>الزبائن</button>
-  <button data-v="daily" onclick="go('daily')"><span class="i">📤</span>الكشف اليومي</button>
-  <button data-v="cash" onclick="go('cash')"><span class="i">💰</span>الصندوق</button>
-  <button data-v="reports" onclick="go('reports')"><span class="i">📊</span>تقارير</button>
+  <button data-v="customers" onclick="go('customers')"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4"/><path d="M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/></svg></span>الزبائن</button>
+  <button data-v="daily" onclick="go('daily')"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></span>الكشف اليومي</button>
+  <button data-v="cash" onclick="go('cash')"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M16.5 12.5h.01"/><path d="M2.5 10h19"/><path d="M6 3.5h12"/></svg></span>الصندوق</button>
+  <button data-v="reports" onclick="go('reports')"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>تقارير</button>
 </nav>
 <div id="print"></div>
 
@@ -115,12 +180,12 @@ pre.msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border
 const KEY = 'daftar_alkhair_v1';
 let storageOk = true;
 const DEF = {
-  settings: { shop:'', owner:'', phone:'', cc:'970', currency:'شيكل', footer:'صدقة جارية عن أرواح الشهداء 🤍' },
-  customers: [], tx: [], cash: [], sent: {}
+  settings: { shop:'', owner:'', phone:'', cc:'970', currency:'شيكل', footer:'صدقة جارية عن أرواح الشهداء 🤍', lastBackup:'' },
+  customers: [], tx: [], cash: [], sent: {}, outbox: []
 };
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function load(){
-  try { const s = localStorage.getItem(KEY); if (s) return Object.assign(clone(DEF), JSON.parse(s)); }
+  try { const s = localStorage.getItem(KEY); if (s) { const d = Object.assign(clone(DEF), JSON.parse(s)); d.settings = Object.assign(clone(DEF).settings, d.settings); if (!Array.isArray(d.outbox)) d.outbox = []; return d; } }
   catch(e){ storageOk = false; }
   return null;
 }
@@ -129,6 +194,31 @@ function save(){
   try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; }
   catch(e){ storageOk = false; }
 }
+
+/* ===================== الأيقونات ===================== */
+const ICP = {
+  book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  send:'<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+  cash:'<rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16.5 14.5h.01M6 3.5h12"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  save:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+  shield:'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  lock:'<rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+  coffee:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M12 3v2"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  inbox:'<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+  wifioff:'<path d="M2 8.5a15 15 0 0 1 6-3.2M22 8.5A15 15 0 0 0 12.5 5M5 12a10 10 0 0 1 3.5-2M19 12a10 10 0 0 0-3-1.8M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  phone:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+};
+const ic = (n, s = 18) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||''}</svg>`;
 
 /* ===================== أدوات ===================== */
 const $ = id => document.getElementById(id);
@@ -144,6 +234,19 @@ const fdate = iso => { const d = new Date(iso); return `${pad(d.getDate())}/${pa
 const ftime = iso => { const d = new Date(iso); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const localInput = d => { d = new Date(d); return `${dkey(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+// عرض الوقت بالعربي: "اليوم · 8:05 ص"
+function arWhen(v){
+  const d = v ? new Date(v) : new Date(); if (isNaN(d)) return '';
+  const k = dkey(d), t = today(), y = dkey(new Date(Date.now() - 864e5));
+  const day = k === t ? 'اليوم' : k === y ? 'مبارح' : `${days[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+  let h = d.getHours(); const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12;
+  return `${day} · ${h}:${pad(d.getMinutes())} ${ap}`;
+}
+function timeField(val){
+  return `<div class="when"><div class="wt" id="f_when">${arWhen(val)}<small>وقت الحركة</small></div>
+    <button type="button" class="btn soft sm" onclick="$('f_date').classList.toggle('hidden')">تغيير الوقت</button></div>
+    <input id="f_date" class="hidden" type="datetime-local" value="${val}" oninput="$('f_when').firstChild.textContent=arWhen(this.value)">`;
+}
 function toast(t){ const el = document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(), 2200); }
 
 const cust = id => S.customers.find(c => c.id === id);
@@ -165,7 +268,12 @@ function waNumber(p){
   if (d.startsWith('0')) d = d.slice(1);
   return (S.settings.cc || '970') + d;
 }
-const waLink = (phone, text) => `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`;
+const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+// على الجوال بنفتح تطبيق واتساب مباشرة: بيشتغل حتى بدون نت، وواتساب بيبعت الرسالة لحاله أول ما يرجع النت
+const waLink = (phone, text) => isPhone
+  ? `whatsapp://send?phone=${waNumber(phone)}&text=${encodeURIComponent(text)}`
+  : `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`;
+const waTarget = () => isPhone ? '' : 'target="_blank" rel="noopener"';
 const balWord = b => b > 0 ? `عليه ${fmt(b)} ${cur()}` : b < 0 ? `له ${fmt(-b)} ${cur()}` : 'الحساب مسكّر ✓';
 
 /* ===================== التنقل ===================== */
@@ -177,20 +285,35 @@ function renderHeader(){
   $('hdr').innerHTML = `
     <div class="top-row">
       <div><div class="shop">${esc(S.settings.shop || 'دفتر الخير')}</div>
-      <div class="date">${days[d.getDay()]} ${fdate(d)}</div></div>
-      <button class="icon-btn" onclick="go('settings')" aria-label="الإعدادات">⚙️</button>
+      <div class="date">${days[d.getDay()]} ${fdate(d)}</div>
+      ${navigator.onLine ? '' : '<div class="net"><i></i>بدون نت · كل شي شغال</div>'}</div>
+      <button class="icon-btn" onclick="go('settings')" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-    <div class="sum">
-      <div><small>إلك برّا (ديون)</small><b class="y">${fmt(totalOut())}</b></div>
-      <div><small>بالصندوق اليوم</small><b class="g">${fmt(b.net)}</b></div>
+    <div class="hero">
+      <div><small>إلك برّا عند الزبائن</small><div class="big">${fmt(totalOut())}<span>${esc(cur())}</span></div></div>
+      <div class="box">بالصندوق اليوم<b>${fmt(b.net)}</b></div>
     </div>`;
+}
+let lastView = '';
+function banners(){
+  if (view === 'settings') return '';
+  let h = '';
+  const ob = S.outbox.filter(o => cust(o.cid)).length;
+  if (ob) h += `<div class="banner ${navigator.onLine?'ok':''}">${ic('inbox',20)}<div class="grow">${navigator.onLine ? `<b>عندك ${msgN(ob)}</b> جاهزة للإرسال` : `${msgN(ob)} · ابعتها لما يرجع النت`}</div><button class="btn ${navigator.onLine?'pay':'soft'} sm" onclick="outboxSheet()">${navigator.onLine?'أرسلها':'عرض'}</button></div>`;
+  if (view === 'customers' && S.customers.length) {
+    const last = S.settings.lastBackup ? new Date(S.settings.lastBackup) : null;
+    const daysAgo = last ? Math.floor((Date.now() - last) / 864e5) : null;
+    if (daysAgo === null || daysAgo >= 7) h += `<div class="banner">${ic('save',20)}<div class="grow">${daysAgo === null ? 'لسا ما عملت نسخة احتياطية للدفتر' : `آخر نسخة احتياطية قبل ${daysAgo} يوم`}</div><button class="btn soft sm" onclick="backupSheet()">اعمل نسخة</button></div>`;
+  }
+  return h;
 }
 function render(){
   renderHeader();
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === view || (view==='customer' && b.dataset.v==='customers')));
   const qf = document.activeElement && document.activeElement.id === 'q';
   const V = {customers:vCustomers, customer:vCustomer, daily:vDaily, cash:vCash, reports:vReports, settings:vSettings}[view] || vCustomers;
-  $('app').innerHTML = (storageOk ? '' : `<div class="note warn" style="margin-top:12px">⚠️ المتصفح هون مش سامح بالحفظ الدائم. البيانات رح تضيع لما تسكّر الصفحة — خذ نسخة احتياطية من الإعدادات.</div>`) + V();
+  const el = $('app'); el.classList.remove('anim'); if (view !== lastView) { void el.offsetWidth; el.classList.add('anim'); lastView = view; }
+  $('app').innerHTML = banners() + (storageOk ? '' : `<div class="note warn" style="margin-top:12px">${ic('warn')} المتصفح هون مش سامح بالحفظ الدائم. البيانات رح تضيع لما تسكّر الصفحة — خذ نسخة احتياطية من الإعدادات.</div>`) + V();
   if (view === 'customers' && qf) { const s = $('q'); if (s) { s.focus(); s.setSelectionRange(q.length, q.length); } }
 }
 
@@ -221,13 +344,13 @@ function vCustomers(){
       <div class="amt ${b>0?'debt':b<0?'pay':''}">${b===0 ? '✓' : fmt(Math.abs(b))}${b<0?' له':''}</div>
     </div>`).join('');
   return `
-    <input class="search" id="q" placeholder="🔎 دوّر على زبون بالاسم أو الرقم" value="${esc(q)}" oninput="q=this.value;render()">
+    <input class="search" id="q" placeholder="دوّر على زبون بالاسم أو الرقم" value="${esc(q)}" oninput="q=this.value;render()">
     <div class="chips">
       <span class="chip ${ui.sort==='bal'?'on':''}" onclick="ui.sort='bal';render()">الأكثر دين</span>
       <span class="chip ${ui.sort==='recent'?'on':''}" onclick="ui.sort='recent';render()">آخر حركة</span>
       <span class="chip ${ui.sort==='name'?'on':''}" onclick="ui.sort='name';render()">أبجدي</span>
     </div>
-    ${items || `<div class="empty"><div class="e">📒</div>${S.customers.length ? 'ما في نتيجة' : 'لسا ما ضفت ولا زبون.<br>اضغط «زبون جديد» تحت.'}</div>`}
+    ${items || `<div class="empty"><div class="e">${ic('book',44)}</div>${S.customers.length ? 'ما في نتيجة' : 'لسا ما ضفت ولا زبون.<br>اضغط «زبون جديد» تحت.'}</div>`}
     <button class="btn dark fab" onclick="custForm()">＋ زبون جديد</button>`;
 }
 
@@ -274,7 +397,7 @@ function vCustomer(){
       <div class="big-bal"><small>${b>0?'عليه':b<0?'إله عندك':'الرصيد'}</small><b class="${b>0?'amt debt':b<0?'amt pay':''}">${fmt(Math.abs(b))}</b><small>${cur()}</small></div>
       <div class="grid2"><button class="btn debt" onclick="txForm('debt')">＋ دين</button><button class="btn pay" onclick="txForm('pay')">دفعة</button></div>
       <div class="grid2" style="margin-top:10px">
-        <button class="btn ghost" onclick="stmtSheet('${c.id}')">📄 كشف حساب</button>
+        <button class="btn ghost" onclick="stmtSheet('${c.id}')">${ic('doc')} كشف حساب</button>
         <button class="btn wa" onclick="quickSend('${c.id}')">واتساب</button>
       </div>
     </div>
@@ -297,7 +420,7 @@ function txForm(type){
     ${type==='pay' && b>0 ? `<div class="chips"><span class="chip" onclick="$('f_amt').value='${b}'">سدّد الكل (${fmt(b)})</span><span class="chip" onclick="$('f_amt').value='${Math.round(b/2*100)/100}'">النص</span></div>` : ''}
     <label>${type==='debt' ? 'شو أخذ؟' : 'ملاحظة'}</label><input id="f_note" placeholder="${type==='debt'?'مثلاً: خبز وحليب':'دفعة نقدي'}">
     ${type==='debt' ? `<div class="chips">${QUICK.map(x=>`<span class="chip" onclick="addNote('${x}')">${x}</span>`).join('')}</div>` : ''}
-    <label>الوقت</label><input id="f_date" type="datetime-local" value="${localInput(new Date())}">
+    <label>الوقت</label>${timeField(localInput(new Date()))}
     <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn ${type}" onclick="saveTx('${type}')">حفظ</button></div>`);
 }
 function addNote(x){ const n = $('f_note'); n.value = n.value ? n.value + ' و' + x : x; }
@@ -333,14 +456,14 @@ function dailyText(cid, day){
 }
 function stmtSheet(cid){
   const c = cust(cid);
-  sheet(`<h3>📄 كشف حساب ${esc(c.name)}</h3>
+  sheet(`<h3>كشف حساب ${esc(c.name)}</h3>
     <div class="grid2"><div><label>من</label><input type="date" id="s_from" onchange="stmtUpd('${cid}')"></div>
     <div><label>إلى</label><input type="date" id="s_to" onchange="stmtUpd('${cid}')"></div></div>
     <div class="chips" style="margin-top:10px">
       <span class="chip" onclick="stmtRange('${cid}',0)">اليوم</span><span class="chip" onclick="stmtRange('${cid}',7)">آخر أسبوع</span>
       <span class="chip" onclick="stmtRange('${cid}',30)">آخر شهر</span><span class="chip" onclick="stmtRange('${cid}',-1)">الكل</span></div>
     <pre class="msg" id="s_msg"></pre>
-    <div class="acts"><a class="btn wa" id="s_wa" target="_blank" rel="noopener" ${c.phone?'':'style="opacity:.5"'}>إرسال واتساب</a>
+    <div class="acts"><a class="btn wa" id="s_wa" ${waTarget()} ${c.phone?'':'style="opacity:.5"'}>إرسال واتساب</a>
     <button class="btn soft" onclick="copyText($('s_msg').textContent)">نسخ</button>
     <button class="btn soft" onclick="printStmt('${cid}')">طباعة</button></div>
     ${c.phone ? '' : '<div class="note" style="margin-top:10px">ما في رقم لهالزبون — ضيفه من «تعديل» عشان تبعتله.</div>'}`);
@@ -360,9 +483,11 @@ function quickSend(cid){
   const c = cust(cid);
   if (!c.phone) { toast('ضيف رقم واتساب للزبون أول'); custForm(cid); return; }
   const t = dailyText(cid, today());
+  window._qt = t;
   sheet(`<h3>رسالة ${esc(c.name)}</h3><pre class="msg">${esc(t)}</pre>
-    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button>
-    <a class="btn wa" href="${waLink(c.phone, t)}" target="_blank" rel="noopener" onclick="markSent('${cid}','${today()}');closeSheet()">افتح الواتساب</a></div>`);
+    ${offNote()}
+    <div class="acts"><button class="btn ghost" onclick="queueMsg('${cid}', window._qt, '${today()}')">${ic('clock')} أجّلها</button>
+    <a class="btn wa" href="${waLink(c.phone, t)}" ${waTarget()} onclick="markSent('${cid}','${today()}');closeSheet()">افتح الواتساب</a></div>`);
 }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); toast('انتسخ ✓'); }
@@ -378,6 +503,44 @@ function printStmt(cid){
   try { window.print(); } catch(e){ toast('الطباعة مش متاحة هون'); }
 }
 
+/* ===================== الرسائل المؤجلة ===================== */
+const msgN = n => n === 1 ? 'رسالة مؤجلة' : n === 2 ? 'رسالتين مؤجلات' : n <= 10 ? `${n} رسائل مؤجلة` : `${n} رسالة مؤجلة`;
+function offNote(){
+  return navigator.onLine ? '' : `<div class="note" style="margin-top:10px">${ic('wifioff')}<div>ما في نت هلأ. إذا فتحت الواتساب بتطلع الرسالة بساعة ⏱ وواتساب بيبعتها لحاله أول ما يرجع النت. أو أجّلها هون وبنذكّرك فيها.</div></div>`;
+}
+function queueMsg(cid, text, day){
+  S.outbox.push({ id: uid(), cid, text, day: day || '', created: new Date().toISOString() });
+  save(); closeSheet(); render(); toast('انحفظت بالرسائل المؤجلة');
+}
+function queueDaily(day){
+  const sent = S.sent[day] || {}; let n = 0;
+  const moved = new Set(S.tx.filter(t => dkey(t.date) === day).map(t => t.cid));
+  S.customers.filter(c => c.phone && !sent[c.id] && (ui.dailyMode === 'moved' ? moved.has(c.id) : balance(c.id) > 0))
+    .forEach(c => { if (!S.outbox.some(o => o.cid === c.id && o.day === day)) { S.outbox.push({ id: uid(), cid: c.id, text: dailyText(c.id, day), day, created: new Date().toISOString() }); n++; } });
+  save(); render(); toast(n ? `تأجّل ${n === 1 ? 'رسالة وحدة' : n === 2 ? 'رسالتين' : n + ' رسائل'}` : 'كلهم مأجّلين من قبل');
+}
+function outboxSheet(){
+  const items = S.outbox.filter(o => cust(o.cid));
+  sheet(`<h3>${ic('inbox')} الرسائل المؤجلة</h3>
+    ${offNote()}
+    ${items.length ? items.map(o => { const c = cust(o.cid); return `<div class="card row" style="margin-top:10px">
+      <div class="av">${esc(c.name.trim()[0]||'؟')}</div>
+      <div class="grow"><div class="name">${esc(c.name)}</div><div class="sub">انحفظت ${arWhen(o.created)}</div></div>
+      ${c.phone ? `<a class="btn wa sm" href="${waLink(c.phone, o.text)}" ${waTarget()} onclick="sentOut('${o.id}')">إرسال</a>` : ''}
+      <button class="x" onclick="dropOut('${o.id}')" aria-label="حذف">✕</button></div>`; }).join('')
+      : '<div class="empty">ما في رسائل مؤجلة</div>'}
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">سكّر</button></div>`);
+}
+function sentOut(id){
+  const o = S.outbox.find(x => x.id === id); if (!o) return;
+  if (o.day) (S.sent[o.day] = S.sent[o.day] || {})[o.cid] = true;
+  S.outbox = S.outbox.filter(x => x.id !== id); save();
+  setTimeout(() => { if ($('ov')) { S.outbox.length ? outboxSheet() : closeSheet(); } render(); }, 400);
+}
+function dropOut(id){ S.outbox = S.outbox.filter(x => x.id !== id); save(); S.outbox.length ? outboxSheet() : closeSheet(); render(); }
+window.addEventListener('online', () => { render(); if (S.outbox.length) toast(`رجع النت · عندك ${msgN(S.outbox.length)}`); });
+window.addEventListener('offline', () => render());
+
 /* ===================== الكشف اليومي ===================== */
 function markSent(cid, day){ (S.sent[day] = S.sent[day] || {})[cid] = true; save(); setTimeout(render, 300); }
 function vDaily(){
@@ -388,7 +551,7 @@ function vDaily(){
   const noPhone = list.filter(c => !c.phone).length;
   const done = list.filter(c => sent[c.id]).length;
   return `
-    <h2>📤 الكشف اليومي على الواتساب</h2>
+    <h2>${ic('send',20)} الكشف اليومي على الواتساب</h2>
     <div class="card">
       <label style="margin-top:0">اليوم</label><input type="date" value="${day}" onchange="ui.dailyDate=this.value||today();render()">
       <div class="chips" style="margin-top:10px">
@@ -396,16 +559,17 @@ function vDaily(){
         <span class="chip ${ui.dailyMode==='all'?'on':''}" onclick="ui.dailyMode='all';render()">كل اللي عليهم دين</span>
       </div>
       <div class="sub">انبعت ${done} من ${list.length}${noPhone ? ` · ${noPhone} بدون رقم` : ''}</div>
+      ${!navigator.onLine && list.some(c => c.phone && !sent[c.id]) ? `<button class="btn soft full" style="margin-top:10px" onclick="queueDaily('${day}')">${ic('clock')} أجّل كل الرسائل لما يرجع النت</button>` : ''}
     </div>
     ${list.length ? list.map(c => {
       const t = dailyText(c.id, day), b = balance(c.id);
       return `<div class="card row"><div class="av">${esc(c.name.trim()[0]||'؟')}</div>
         <div class="grow"><div class="name">${esc(c.name)} ${sent[c.id] ? '<span class="pill ok">انبعت ✓</span>' : ''}</div>
         <div class="sub">${balWord(b)}</div></div>
-        ${c.phone ? `<a class="btn wa sm" href="${waLink(c.phone, t)}" target="_blank" rel="noopener" onclick="markSent('${c.id}','${day}')">${sent[c.id]?'مرة كمان':'إرسال'}</a>`
+        ${c.phone ? `<a class="btn wa sm" href="${waLink(c.phone, t)}" ${waTarget()} onclick="markSent('${c.id}','${day}')">${sent[c.id]?'مرة كمان':'إرسال'}</a>`
                   : `<button class="btn soft sm" onclick="curId='${c.id}';custForm('${c.id}')">ضيف رقم</button>`}</div>`;
-    }).join('') : '<div class="empty"><div class="e">☕</div>ما في زبائن بهاد الاختيار</div>'}
-    <div class="note" style="margin-top:8px">💡 كل ضغطة «إرسال» بتفتح الواتساب والرسالة جاهزة، بس اضغط إرسال هناك وارجع للي بعده. البرنامج بيعلّم مين انبعتله.</div>`;
+    }).join('') : `<div class="empty"><div class="e">${ic('coffee',44)}</div>ما في زبائن بهاد الاختيار</div>`}
+    <div class="note" style="margin-top:8px">${ic('bulb')}<div>كل ضغطة «إرسال» بتفتح الواتساب والرسالة جاهزة، بس اضغط إرسال هناك وارجع للي بعده. البرنامج بيعلّم مين انبعتله.</div></div>`;
 }
 
 /* ===================== الصندوق ===================== */
@@ -417,7 +581,7 @@ function vCash(){
     ...S.tx.filter(t => t.type==='pay' && dkey(t.date) === day).map(t => ({...t, k:'pay'}))
   ].sort((a,b) => b.date.localeCompare(a.date));
   return `
-    <h2>💰 الصندوق (الوارد والصادر)</h2>
+    <h2>${ic('cash',20)} الصندوق (الوارد والصادر)</h2>
     <div class="card"><input type="date" value="${day}" onchange="ui.cashDate=this.value||today();render()">
       <div style="margin-top:10px">
         <div class="stat"><span>وارد نقدي</span><b class="amt pay">${fmt(b.inn)}</b></div>
@@ -438,7 +602,7 @@ function cashForm(type){
     <label>المبلغ (${cur()})</label><input id="f_amt" inputmode="decimal" placeholder="0.00" autofocus style="font-size:22px;font-weight:800">
     <label>النوع</label><select id="f_cat">${CATS[type].map(c => `<option>${c}</option>`).join('')}</select>
     <label>ملاحظة</label><input id="f_note" placeholder="اختياري">
-    <label>الوقت</label><input id="f_date" type="datetime-local" value="${localInput(ui.cashDate===today() ? new Date() : ui.cashDate+'T12:00')}">
+    <label>الوقت</label>${timeField(localInput(ui.cashDate===today() ? new Date() : ui.cashDate+'T12:00'))}
     <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn ${type==='in'?'pay':'debt'}" onclick="saveCash('${type}')">حفظ</button></div>`);
 }
 function saveCash(type){
@@ -466,7 +630,7 @@ function vReports(){
     return lp ? dkey(lp.date) < old : (t[0] && dkey(t[0].date) < old);
   });
   return `
-    <h2>📊 التقارير</h2>
+    <h2>${ic('chart',20)} التقارير</h2>
     <div class="chips">${Object.entries(P).map(([k,v]) => `<span class="chip ${ui.period===k?'on':''}" onclick="ui.period='${k}';render()">${v[1]}</span>`).join('')}</div>
     <div class="card">
       <div class="stat"><span>ديون جديدة انكتبت</span><b class="amt debt">${fmt(debts)}</b></div>
@@ -478,10 +642,10 @@ function vReports(){
     <div class="card"><div class="stat"><span>مجموع الديون برّا الآن</span><b class="amt debt">${fmt(totalOut())}</b></div>
       <div class="stat"><span>عدد الزبائن</span><b>${S.customers.length}</b></div>
       <div class="stat"><span>عليهم دين</span><b>${S.customers.filter(c=>balance(c.id)>0).length}</b></div></div>
-    <h2>🔝 أكثر الزبائن دين</h2>
-    <div class="card">${top.length ? top.map((x,i) => `<div class="stat cust" onclick="go('customer','${x.c.id}')"><span>${i+1}. ${esc(x.c.name)}</span><b class="amt debt">${fmt(x.b)}</b></div>`).join('') : '<div class="empty">ما في ديون 👌</div>'}</div>
-    <h2>⏰ ما دفعوا من أكثر من شهر</h2>
-    <div class="card">${late.length ? late.map(c => `<div class="stat cust" onclick="go('customer','${c.id}')"><span>${esc(c.name)}</span><b class="amt debt">${fmt(balance(c.id))}</b></div>`).join('') : '<div class="empty">الكل ملتزم 👌</div>'}</div>`;
+    <h2>${ic('trophy',20)} أكثر الزبائن دين</h2>
+    <div class="card">${top.length ? top.map((x,i) => `<div class="stat cust" onclick="go('customer','${x.c.id}')"><span>${i+1}. ${esc(x.c.name)}</span><b class="amt debt">${fmt(x.b)}</b></div>`).join('') : '<div class="empty">ما في ديون</div>'}</div>
+    <h2>${ic('clock',20)} ما دفعوا من أكثر من شهر</h2>
+    <div class="card">${late.length ? late.map(c => `<div class="stat cust" onclick="go('customer','${c.id}')"><span>${esc(c.name)}</span><b class="amt debt">${fmt(balance(c.id))}</b></div>`).join('') : '<div class="empty">الكل ملتزم</div>'}</div>`;
 }
 
 /* ===================== الإعدادات ===================== */
@@ -489,7 +653,7 @@ function vSettings(){
   const s = S.settings;
   return `
     <button class="back" onclick="go('customers')">→ رجوع</button>
-    <h2>⚙️ الإعدادات</h2>
+    <h2>${ic('gear',20)} الإعدادات</h2>
     <div class="card">
       <label style="margin-top:0">اسم المحل</label><input id="s_shop" value="${esc(s.shop)}" placeholder="مثلاً: بقالة الأمل">
       <label>اسم صاحب المحل</label><input id="s_owner" value="${esc(s.owner)}">
@@ -499,10 +663,18 @@ function vSettings(){
       <label>سطر آخر الرسالة</label><input id="s_footer" value="${esc(s.footer)}">
       <button class="btn dark full" style="margin-top:14px" onclick="saveSettings()">حفظ الإعدادات</button>
     </div>
-    <h2>💾 النسخة الاحتياطية</h2>
+    <h2>${ic('shield',20)} الأمان والخصوصية</h2>
     <div class="card">
-      <div class="note">البيانات محفوظة على هاد الجوال بس. خذ نسخة كل فترة وابعتها لحالك على الواتساب، عشان إذا ضاع الجوال ما يضيع الدفتر.</div>
-      <div class="grid2" style="margin-top:10px"><button class="btn soft" onclick="dlBackup()">تنزيل ملف</button><button class="btn soft" onclick="copyText(JSON.stringify(S))">نسخ كنص</button></div>
+      <div class="note">${ic('phone')}<div>كل بياناتك محفوظة على هاد الجوال بس. ما في سيرفر، وما حدا غيرك بيشوفها.</div></div>
+      <div class="okline ${persistOk?'':'no'}">${ic(persistOk?'check':'warn')} ${persistOk ? 'الجوال بيحمي البيانات من المسح التلقائي' : 'المتصفح ممكن يمسح البيانات إذا ما استعملت التطبيق فترة · ضيفه للشاشة الرئيسية'}</div>
+      <div class="row" style="margin-top:14px"><div class="grow"><div class="name">${ic('lock')} قفل برقم سري</div><div class="sub">${lockData() ? 'مفعّل · بيقفل لحاله بعد دقيقتين' : 'أي حدا بيمسك الجوال بيقدر يفتح الدفتر'}</div></div>
+        ${lockData() ? `<button class="btn soft sm" onclick="pinOff()">إلغاء القفل</button>` : `<button class="btn dark sm" onclick="pinSetSheet()">فعّل</button>`}</div>
+    </div>
+    <h2>${ic('save',20)} النسخة الاحتياطية</h2>
+    <div class="card">
+      <div class="sub" style="margin:0 2px 10px">${S.settings.lastBackup ? `آخر نسخة: ${arWhen(S.settings.lastBackup)}` : 'لسا ما عملت نسخة'}</div>
+      <div class="note">${ic('lock')}<div>النسخة بتنحفظ <b>مشفّرة بكلمة سر</b>. حتى لو حدا وصله الملف، ما بيقدر يقراه بدونها. ابعتها لحالك على الواتساب.</div></div>
+      <button class="btn dark full" style="margin-top:10px" onclick="backupSheet()">${ic('save')} اعمل نسخة احتياطية</button>
       <button class="btn ghost full" style="margin-top:10px" onclick="restoreSheet()">استرجاع نسخة</button>
     </div>
     <h2>منطقة خطرة</h2>
@@ -514,35 +686,148 @@ function saveSettings(){
     cc: $('s_cc').value, currency: $('s_cur').value.trim() || 'شيكل', footer: $('s_footer').value.trim() });
   save(); render(); toast('انحفظ ✓');
 }
-function dlBackup(){
+/* ===================== التشفير ===================== */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pass, salt, iter){
+  const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations: iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+}
+async function encryptData(obj, pass){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 250000;
+  const key = await deriveKey(pass, salt, iter);
+  const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj)));
+  return JSON.stringify({ app:'daftar-alkhair', enc:'AES-GCM', v:1, iter, salt: b64(salt), iv: b64(iv), data: b64(ct) });
+}
+async function decryptData(txt, pass){
+  const o = JSON.parse(txt);
+  const key = await deriveKey(pass, unb64(o.salt), o.iter);
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: unb64(o.iv) }, key, unb64(o.data));
+  return JSON.parse(dec.decode(pt));
+}
+function backupSheet(){
+  sheet(`<h3>${ic('save')} نسخة احتياطية مشفّرة</h3>
+    <div class="note">${ic('warn')}<div>اختار كلمة سر وما تنساها. بدونها ما في طريقة ترجع النسخة.</div></div>
+    <label>كلمة سر النسخة</label><input id="b_pw" type="password" autocomplete="new-password" autofocus>
+    <label>أعد كلمة السر</label><input id="b_pw2" type="password" autocomplete="new-password">
+    <div class="acts"><button class="btn soft" onclick="doBackup('copy')">نسخ كنص</button><button class="btn dark" onclick="doBackup('file')">تنزيل ملف</button></div>`);
+}
+async function doBackup(mode){
+  const p = $('b_pw').value, p2 = $('b_pw2').value;
+  if (p.length < 4) { toast('كلمة السر لازم تكون 4 حروف أو أكثر'); return; }
+  if (p !== p2) { toast('كلمتين السر مش متطابقات'); return; }
   try {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type:'application/json'}));
-    a.download = `daftar-alkhair-${today()}.json`; document.body.appendChild(a); a.click(); a.remove();
-    toast('انحفظ الملف ✓');
-  } catch(e){ toast('التنزيل مش متاح هون — استعمل «نسخ كنص»'); }
+    const txt = await encryptData(S, p);
+    if (mode === 'file') {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'}));
+      a.download = `daftar-alkhair-${today()}.json`; document.body.appendChild(a); a.click(); a.remove();
+    } else { await navigator.clipboard.writeText(txt); }
+    S.settings.lastBackup = new Date().toISOString(); save(); closeSheet(); render();
+    toast(mode === 'file' ? 'انحفظت النسخة المشفّرة ✓' : 'انتسخت النسخة المشفّرة ✓');
+  } catch(e){ toast(mode === 'file' ? 'التنزيل مش متاح هون · جرّب «نسخ كنص»' : 'ما زبط النسخ'); }
 }
 function restoreSheet(){
   sheet(`<h3>استرجاع نسخة</h3><div class="note warn">الاسترجاع بيمسح البيانات الحالية وبيحط مكانها النسخة.</div>
     <label>اختار ملف النسخة</label><input type="file" accept=".json,application/json" onchange="readFile(this)">
     <label>أو الصق النص هون</label><textarea id="r_txt"></textarea>
+    <label>كلمة سر النسخة</label><input id="r_pw" type="password" placeholder="إذا النسخة مشفّرة">
     <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn dark" onclick="doRestore($('r_txt').value)">استرجاع</button></div>`);
 }
 function readFile(inp){ const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('r_txt').value = r.result; }; r.readAsText(f); }
-function doRestore(txt){
-  try { const d = JSON.parse(txt); if (!Array.isArray(d.customers) || !Array.isArray(d.tx)) throw 0;
-    S = Object.assign(clone(DEF), d); save(); closeSheet(); go('customers'); toast('رجعت البيانات ✓');
-  } catch(e){ toast('النسخة مش صحيحة'); }
+async function doRestore(txt){
+  let d;
+  try { d = JSON.parse(txt); } catch(e){ toast('النسخة مش صحيحة'); return; }
+  if (d && d.app === 'daftar-alkhair' && d.enc) {
+    try { d = await decryptData(txt, $('r_pw').value); } catch(e){ toast('كلمة السر غلط'); return; }
+  }
+  if (!d || !Array.isArray(d.customers) || !Array.isArray(d.tx)) { toast('النسخة مش صحيحة'); return; }
+  S = Object.assign(clone(DEF), d); S.settings = Object.assign(clone(DEF).settings, d.settings); if (!Array.isArray(S.outbox)) S.outbox = [];
+  save(); closeSheet(); go('customers'); toast('رجعت البيانات ✓');
 }
 function wipe(){
   sheet(`<h3>مسح كل البيانات</h3><p>اكتب كلمة <b>امسح</b> للتأكيد. ما في رجعة.</p><input id="w_txt" autofocus>
     <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn debt" onclick="if($('w_txt').value.trim()==='امسح'){S=clone(DEF);save();closeSheet();go('customers');setup()}else toast('اكتب امسح')">مسح</button></div>`);
 }
 
+/* ===================== القفل ===================== */
+const LOCKKEY = 'daftar_alkhair_lock';
+const lockData = () => { try { return JSON.parse(localStorage.getItem(LOCKKEY) || 'null'); } catch(e){ return null; } };
+async function pinHash(pin, salt, iter){
+  const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({ name:'PBKDF2', salt, iterations: iter, hash:'SHA-256' }, base, 256));
+}
+function pinSetSheet(){
+  sheet(`<h3>${ic('lock')} قفل برقم سري</h3>
+    <p class="sub">اختار 4 أرقام. التطبيق بيطلبهم كل ما تفتحه، وبعد دقيقتين بدون استعمال.</p>
+    <label>الرقم السري</label><input id="p1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus style="font-size:24px;letter-spacing:12px;text-align:center">
+    <label>أعده مرة تانية</label><input id="p2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:24px;letter-spacing:12px;text-align:center">
+    <div class="note" style="margin-top:12px">${ic('warn')}<div>إذا نسيت الرقم ما في طريقة تفتح الدفتر غير إنك تمسحه وترجع نسخة احتياطية. اعمل نسخة قبل.</div></div>
+    <div class="acts"><button class="btn ghost" onclick="closeSheet()">إلغاء</button><button class="btn dark" onclick="pinSave()">تفعيل</button></div>`);
+}
+async function pinSave(){
+  const a = $('p1').value, b = $('p2').value;
+  if (!/^\d{4}$/.test(a)) { toast('اكتب 4 أرقام'); return; }
+  if (a !== b) { toast('الرقمين مش متطابقين'); return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iter = 150000;
+  localStorage.setItem(LOCKKEY, JSON.stringify({ v:1, iter, salt: b64(salt), hash: await pinHash(a, salt, iter) }));
+  closeSheet(); render(); toast('تفعّل القفل ✓');
+}
+function pinOff(){ lockScreen(() => { localStorage.removeItem(LOCKKEY); render(); toast('انلغى القفل'); }, 'اكتب الرقم السري لإلغاء القفل'); }
+let locked = false, pinBuf = '', pinFails = 0, pinWait = 0, onUnlock = null;
+function lockScreen(cb, title){
+  const L = lockData(); if (!L) { cb && cb(); return; }
+  locked = true; pinBuf = ''; onUnlock = cb || null;
+  let el = $('lock'); if (!el) { el = document.createElement('div'); el.id = 'lock'; document.body.appendChild(el); }
+  el.innerHTML = `<img class="li" src="icon.svg" alt=""><h3>${esc(title || S.settings.shop || 'دفتر الخير')}</h3><p id="l_msg">اكتب الرقم السري</p>
+    <div class="dots" id="l_dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button onclick="pinKey('${n}')">${n}</button>`).join('')}
+      <button class="t" onclick="${cb ? 'pinCancel()' : 'pinForgot()'}">${cb ? 'إلغاء' : 'نسيته؟'}</button><button onclick="pinKey('0')">0</button><button class="t" onclick="pinKey('del')">مسح</button></div>`;
+}
+function pinDots(){ document.querySelectorAll('#l_dots i').forEach((d,i) => d.classList.toggle('on', i < pinBuf.length)); }
+async function pinKey(k){
+  if (Date.now() < pinWait) { $('l_msg').textContent = `استنى ${Math.ceil((pinWait-Date.now())/1000)} ثانية`; return; }
+  if (k === 'del') { pinBuf = pinBuf.slice(0,-1); pinDots(); return; }
+  if (pinBuf.length >= 4) return;
+  pinBuf += k; pinDots();
+  if (pinBuf.length === 4) {
+    const L = lockData();
+    const ok = (await pinHash(pinBuf, unb64(L.salt), L.iter)) === L.hash;
+    if (ok) { pinFails = 0; locked = false; $('lock').remove(); lastActive = Date.now(); const f = onUnlock; onUnlock = null; f && f(); }
+    else {
+      pinFails++; pinBuf = ''; const d = $('l_dots'); d.classList.remove('bad'); void d.offsetWidth; d.classList.add('bad'); pinDots();
+      if (pinFails >= 5) { pinWait = Date.now() + 30000; pinFails = 0; $('l_msg').textContent = 'محاولات كتير · استنى 30 ثانية'; }
+      else $('l_msg').textContent = 'الرقم غلط';
+    }
+  }
+}
+function pinCancel(){ locked = false; onUnlock = null; const l = $('lock'); if (l) l.remove(); }
+function pinForgot(){
+  $('l_msg').innerHTML = 'لحماية بياناتك ما في طريقة تفتحه بدون الرقم.<br>بتقدر تمسح الدفتر وترجع نسخة احتياطية مشفّرة.';
+  if (!$('l_wipe')) $('lock').insertAdjacentHTML('beforeend', `<button class="linkbtn" id="l_wipe" onclick="lockWipe()">امسح الدفتر وابدأ من نسخة احتياطية</button>`);
+}
+function lockWipe(){
+  const t = prompt('اكتب كلمة امسح للتأكيد. رح تنمسح كل البيانات من هاد الجوال.');
+  if ((t||'').trim() !== 'امسح') return;
+  localStorage.removeItem(LOCKKEY); S = clone(DEF); save(); locked = false; $('lock').remove(); go('settings'); restoreSheet();
+}
+// قفل تلقائي بعد دقيقتين بدون استعمال، أو لما ترجع للتطبيق بعد دقيقتين
+let lastActive = Date.now();
+['pointerdown','keydown'].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, true));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !locked && lockData() && Date.now() - lastActive > 120000) lockScreen(); else if (document.visibilityState === 'hidden') lastActive = Math.min(lastActive, Date.now()); });
+setInterval(() => { if (!locked && lockData() && Date.now() - lastActive > 120000) lockScreen(); }, 15000);
+
 /* ===================== أول تشغيل ===================== */
 function setup(){
-  sheet(`<div style="text-align:center;font-size:44px">📒</div><h3 style="text-align:center">أهلاً فيك بدفتر الخير</h3>
+  sheet(`<div style="text-align:center;margin-top:6px"><img src="icon.svg" alt="" style="width:72px;height:72px;border-radius:20px;box-shadow:0 10px 24px rgba(31,59,45,.25)"></div>
+    <h3 style="text-align:center;margin-top:12px">أهلاً فيك بدفتر الخير</h3>
     <p class="sub" style="text-align:center">دفتر ديون مجاني للبقالات والبسطات وأكشاك القهوة</p>
+    <div class="card" style="margin-top:12px">
+      <div class="okline">${ic('check')} مجاني بالكامل، بدون تسجيل</div>
+      <div class="okline">${ic('wifioff')} بيشتغل بدون نت</div>
+      <div class="okline">${ic('shield')} بياناتك على جوالك بس، ومحمية برقم سري</div>
+    </div>
     <label>اسم المحل</label><input id="u_shop" placeholder="مثلاً: بقالة الأمل" autofocus>
     <label>اسم صاحب المحل</label><input id="u_owner">
     <button class="btn dark full" style="margin-top:16px" onclick="S.settings.shop=$('u_shop').value.trim();S.settings.owner=$('u_owner').value.trim();save();closeSheet();render()">يلا نبدأ</button>
@@ -563,9 +848,12 @@ function demo(){
   save(); closeSheet(); go('customers'); toast('انضافت بيانات تجريبية');
 }
 
+let persistOk = false;
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).then(p => { persistOk = !!p; if (view === 'settings') render(); }); } catch(e){}
 render();
-if (!S.settings.shop && !S.customers.length) setup();
-try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e){}
+if (lockData()) lockScreen();
+else if (!S.settings.shop && !S.customers.length) setup();
+try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e){}
 </script>
 </body>
 </html>
